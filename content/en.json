@@ -2752,6 +2752,31 @@
           "lead": "Partner enquiries are answered within two working days. For anything about a specific model, the enquiry form gets you a faster and more useful reply than a bare email."
         },
         {
+          "type": "note",
+          "title": "Cooperation — write to Konstantin Stein",
+          "body": [
+            "For partnership, distribution and any other cooperation, please contact Konstantin Stein, who is responsible for business development and international partnerships. He replies in English, German, Serbian, Russian and Ukrainian."
+          ],
+          "actions": [
+            {
+              "label": "+381 63 801 5320",
+              "href": "tel:+381638015320"
+            },
+            {
+              "label": "WhatsApp",
+              "href": "https://wa.me/381638015320"
+            },
+            {
+              "label": "Viber",
+              "href": "viber://chat?number=%2B381638015320"
+            },
+            {
+              "label": "Telegram",
+              "href": "https://t.me/K_Stein"
+            }
+          ]
+        },
+        {
           "type": "split",
           "body": [
             "Registered office: 7PRO8 DOO Rakovac, Beočinski put 2, 21299 Rakovac, Serbia.",

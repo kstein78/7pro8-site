@@ -673,6 +673,8 @@ p { margin: 0 0 1.25rem; max-width: 64ch; }
 }
 .callout p:last-of-type { margin-bottom: 0; }
 .callout .btn { margin-top: 2rem; }
+.callout__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.callout__actions .btn { margin-top: 1.4rem; }
 
 /* ------------------------------------------------------------------ closer */
 

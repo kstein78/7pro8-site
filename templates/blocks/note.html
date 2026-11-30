@@ -4,6 +4,7 @@
       {% if block.title %}<h2 class="callout__title">{{ block.title }}</h2>{% endif %}
       {% for p in block.body or [] %}<p>{{ p }}</p>{% endfor %}
       {% if block.action %}<p><a class="btn btn--quiet" href="{{ block.action.href }}">{{ block.action.label }}</a></p>{% endif %}
+      {% if block.actions %}<p class="callout__actions">{% for a in block.actions %}<a class="btn{% if not loop.first %} btn--quiet{% endif %}" href="{{ a.href }}"{% if not a.href.startswith('/') %} rel="noopener"{% endif %}>{{ a.label }}</a>{% endfor %}</p>{% endif %}
     </aside>
   </div>
 </section>
