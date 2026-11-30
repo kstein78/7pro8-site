@@ -5,11 +5,13 @@
 # other sites and reload, so the running sites keep serving.
 #
 #   install -m 644 deploy/7pro8.rs.caddy /etc/caddy/sites/7pro8.rs.caddy
-#   # once, if the main Caddyfile has no such line yet:  import sites/*.caddy
+#   # once, if the main Caddyfile has no such line yet:  import /etc/caddy/sites/*.caddy
 #   caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy
 #
 # Caddy obtains and renews the TLS certificate for 7pro8.rs automatically.
 # Nothing here has a global options block, so it cannot change other sites.
+# No log file on purpose: `caddy validate` run as root would create it owned by
+# root, and the reload (running as the caddy user) could then fail.
 
 7pro8.rs {
     redir https://www.7pro8.rs{uri} permanent
@@ -49,8 +51,4 @@ www.7pro8.rs {
     @assets path /static/*
     header @assets Cache-Control "public, max-age=604800"
 
-    log {
-        output file /var/log/caddy/7pro8.log
-        format json
-    }
 }

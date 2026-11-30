@@ -143,7 +143,19 @@ DNS (Hetzner DNS, checked 30 Nov 2026 via dns.google):
 replace; test the config, then *reload* — never restart, never overwrite a
 shared file. See README.md, "One-time setup on the Hetzner server".
 
-### The order of work
+### The short way: deploy/server-setup.sh
+
+```bash
+sudo -i
+curl -fsSL https://raw.githubusercontent.com/kstein78/7pro8-site/main/deploy/server-setup.sh -o /root/7pro8-setup.sh
+bash /root/7pro8-setup.sh            # check only — changes nothing, prints what is on 80/443
+bash /root/7pro8-setup.sh install    # adds 7pro8.rs beside the other sites, prints the GitHub secrets
+```
+
+The deploy workflow runs on every push to `main`; until the secrets exist it
+builds, checks and skips the upload.
+
+### The order of work (what the script does, by hand)
 
 1. **Look first** (read only): what serves ports 80/443, where its site
    configs live, free disk and memory. Choose Caddy import, nginx server block

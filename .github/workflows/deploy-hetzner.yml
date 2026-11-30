@@ -1,15 +1,13 @@
 name: Deploy to Hetzner (production)
 
-# The real site on www.7pro8.rs. Writes only to /srv/7pro8 on a server shared with other projects: no web-server config is touched here. Deliberately manual: run it from the Actions tab
-# when the server and the domain are ready. Until then the GitHub Pages preview
-# (pages.yml) is the one that runs on every push, so nothing here can fail for
-# want of a server.
-#
-# To make production deploys automatic later, add back:
-#   push:
-#     branches: [main]
+# The real site on www.7pro8.rs. Writes only to /srv/7pro8 on a server shared
+# with other projects: no web-server config is touched here (that is the one-time
+# deploy/server-setup.sh). Every push to main publishes; until the secrets exist
+# the build still runs and the deploy steps are skipped, so nothing fails.
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -19,6 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -48,7 +50,12 @@ jobs:
       #   SSH_HOST         server hostname or IP
       #   SSH_USER         ssh user
       #   SSH_KNOWN_HOSTS  output of: ssh-keyscan -H <host>
+      - name: No server secrets yet — deploy skipped
+        if: env.SSH_HOST == ''
+        run: echo "::notice::SSH_HOST is not set — built and checked, not deployed. See deploy/server-setup.sh."
+
       - name: Set up SSH
+        if: env.SSH_HOST != ''
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
@@ -56,10 +63,13 @@ jobs:
           echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
 
       - name: Deploy with rsync
+        if: env.SSH_HOST != ''
         run: |
+          SSH="ssh -p $SSH_PORT -o BatchMode=yes"
           RELEASE="/srv/7pro8/releases/$(date -u +%Y%m%d-%H%M%S)"
-          ssh "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" "mkdir -p $RELEASE"
-          rsync -az --delete dist/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:$RELEASE/"
+          $SSH "$SSH_USER@$SSH_HOST" "mkdir -p $RELEASE"
+          rsync -az --delete -e "$SSH" dist/ "$SSH_USER@$SSH_HOST:$RELEASE/"
           # Atomic switch: the web server always serves a complete build.
-          ssh "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
-            "ln -sfn $RELEASE /srv/7pro8/current.tmp && mv -Tf /srv/7pro8/current.tmp /srv/7pro8/current && ls -1dt /srv/7pro8/releases/* | tail -n +6 | xargs -r rm -rf"
+          # Old releases: only inside /srv/7pro8/releases, the last five are kept.
+          $SSH "$SSH_USER@$SSH_HOST" \
+            "ln -sfn $RELEASE /srv/7pro8/current.tmp && mv -Tf /srv/7pro8/current.tmp /srv/7pro8/current && ls -1dt /srv/7pro8/releases/*/ | tail -n +6 | xargs -r rm -rf"
