@@ -128,7 +128,7 @@ the output directory to `dist-relative`, then add an Access policy over the
 
 ## 4. Production: www.7pro8.rs
 
-Production is **www.7pro8.rs** on the shared Hetzner server (204.168.150.18), with the
+Production is **www.7pro8.rs** on the shared Hetzner server rakovac-web (2.28.137.150, Falkenstein), with the
 same scheme as stein.today and the other sites there — no keys, no secrets, nothing to type
 on the server:
 
@@ -146,7 +146,9 @@ A broken build keeps the previous version live. Rollback: revert the commit on G
 Log on the server: `/srv/rakovac/7pro8/update.log`.
 
 DNS (Hetzner DNS, checked 30 Nov 2026): NS hydrogen/oxygen.ns.hetzner.com, helium.ns.hetzner.de;
-A `@`/`www` 204.168.150.18; AAAA `@`/`www` 2a01:4f9:c013:6b72::1. Caddy gets the certificate itself.
+A `@`/`www` 2.28.137.150; AAAA `@`/`www` 2a01:4f8:c016:48a9::1 (the same as rakovac.rs; set 30 Nov 2026).
+Caddy gets the Let's Encrypt certificate itself and renews it automatically. The other Hetzner server
+(ubuntu-4gb-hel1-1, 204.168.150.18, panel.stein.today) has nothing to do with this site.
 
 After launch: Google Search Console and Bing Webmaster Tools — verify the domain with a TXT
 record in Hetzner DNS, submit `https://www.7pro8.rs/sitemap.xml`.

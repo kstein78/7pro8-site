@@ -214,7 +214,7 @@ production does none of that.
 
 ### Production: www.7pro8.rs
 
-Production is **www.7pro8.rs** on the shared Hetzner server (204.168.150.18), with the
+Production is **www.7pro8.rs** on the shared Hetzner server rakovac-web (2.28.137.150, Falkenstein), with the
 same scheme as stein.today and the other sites there — no keys, no secrets, nothing to type
 on the server:
 
