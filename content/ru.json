@@ -12,7 +12,9 @@
     "sections": "Разделы",
     "photo_credit": "Фотографии",
     "site_by": "Сайт —",
-    "home": "Главная"
+    "home": "Главная",
+    "company_contacts": "Компания",
+    "contact_languages": "Языки"
   },
   "nav": [
     {

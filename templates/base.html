@@ -179,18 +179,28 @@
       <p class="colophon__reg">{{ data.ui.company_no }} {{ site.registration_no }} · {{ data.ui.vat_no }} {{ site.vat_no }}</p>
     </div>
     <div class="colophon__reach">
+      {% set bc = site.business_contact %}
+      {% if bc and lang != "ru" %}
+      {# Kosta first: the person to write to (30 Nov 2026); company details below. #}
+      <p class="colophon__label">{{ data.ui.contact }}</p>
+      <div class="colophon__person">
+        <p class="colophon__person-name">{{ bc.name_sr if lang == "sr" else bc.name }}</p>
+        <p class="colophon__role">{{ data.ui.business_contact_role }}</p>
+        <p class="colophon__phone"><a href="tel:{{ bc.phone|replace(' ', '') }}">{{ bc.phone }}</a></p>
+        {% if bc.messengers %}<p class="colophon__msg">{% for m in bc.messengers %}<a href="{{ m.href }}" rel="noopener">{{ m.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+        {% if bc.languages %}<p class="colophon__langs">{{ data.ui.contact_languages }}: {{ bc.languages|join(' · ') }}</p>{% endif %}
+      </div>
+      <div class="colophon__company">
+        <p class="colophon__label colophon__label--quiet">{{ data.ui.company_contacts }}</p>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <p><a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a></p>
+        {% if site.telegram %}<p><a href="{{ site.telegram }}" rel="noopener">Telegram</a></p>{% endif %}
+      </div>
+      {% else %}
       <p class="colophon__label">{{ data.ui.contact }}</p>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
       <p><a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a></p>
       {% if site.telegram %}<p><a href="{{ site.telegram }}" rel="noopener">Telegram</a></p>{% endif %}
-      {% set bc = site.business_contact %}
-      {% if bc and lang != "ru" %}
-      <div class="colophon__person">
-        <p class="colophon__label">{{ bc.name_sr if lang == "sr" else bc.name }}</p>
-        <p><a href="tel:{{ bc.phone|replace(' ', '') }}">{{ bc.phone }}</a></p>
-        {% if bc.messengers %}<p class="colophon__msg">{% for m in bc.messengers %}<a href="{{ m.href }}" rel="noopener">{{ m.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
-        <p class="colophon__role">{{ data.ui.business_contact_role }}</p>
-      </div>
       {% endif %}
     </div>
     <div class="colophon__nav">

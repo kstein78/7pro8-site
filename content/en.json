@@ -13,7 +13,9 @@
     "photo_credit": "Photographs",
     "site_by": "Website by",
     "business_contact_role": "Business development & international partnerships",
-    "home": "Home"
+    "home": "Home",
+    "company_contacts": "Company",
+    "contact_languages": "Languages"
   },
   "nav": [
     {

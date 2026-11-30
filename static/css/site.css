@@ -1103,9 +1103,18 @@ html.type-legible :is(.lanes__years, .colophon__by) { font-size: 0.7rem; font-we
 html.type-legible :is(.kicker, .eyebrow, .nav__list a, .langs a, .langs span,
   .lineup__status, .spec__title, .callout__title) { font-weight: 450; }
 
-/* Footer: Konstantin Stein, business development (not on Russian pages) */
-.colophon__person { margin-top: 1.5rem; }
-.colophon__role { font-size: .8rem; opacity: .75; line-height: 1.5; max-width: 22ch; }
+/* Footer: Konstantin Stein first — the person to write to (30 Nov 2026);
+   the company's own contacts follow, quieter (not on Russian pages). */
+.colophon__person { margin-top: 0; }
+.colophon__person-name { font-family: var(--display); font-size: 1.25rem; color: var(--ivory); margin-bottom: .35rem !important; }
+.colophon__role { font-size: .8rem; opacity: .75; line-height: 1.5; max-width: 26ch; }
+.colophon__phone a { color: var(--ivory); font-size: 1.02rem; letter-spacing: .02em; }
+.colophon__msg a { color: var(--ivory); }
+.colophon__langs { font-size: .78rem; line-height: 1.55; color: var(--ivory-faint); max-width: 28ch; }
+.colophon__company { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--hair); font-size: .85rem; }
+.colophon__company p { margin-bottom: .45rem; }
+.colophon__company a { color: var(--ivory-faint); }
+.colophon__label--quiet { color: var(--ivory-faint); margin-bottom: .7rem; }
 
 /* ------------------------------------------------- pagehead with a figure */
 /* A lead image under the page heading (VLE renders, 30 Nov 2026): full shell

@@ -70,7 +70,7 @@
     "url": "https://optilife.rs"
   },
   "business_contact": {
-    "_comment": "Shown in the footer of the EN, DE and SR versions only (Kosta, 16 Nov 2026), as on the last page of the partner presentation.",
+    "_comment": "Shown FIRST in the footer of the EN, DE and SR versions, as the person to contact (Kosta, 30 Nov 2026); the company's own email/phone/Telegram follow below as company details. Not on Russian pages.",
     "name": "Konstantin Stein",
     "name_sr": "Konstantin Štajn",
     "phone": "+381 63 801 5320",
@@ -87,6 +87,13 @@
         "label": "Telegram",
         "href": "https://t.me/K_Stein"
       }
+    ],
+    "languages": [
+      "English",
+      "Deutsch",
+      "Srpski",
+      "Русский",
+      "Українська"
     ]
   },
   "seo": {
