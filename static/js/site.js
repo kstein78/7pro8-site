@@ -115,3 +115,63 @@
     });
   }
 })();
+
+/* Google Analytics, only with consent (30 Nov 2026).
+   The page carries data-ga only when site.json has ga_id. Until the visitor
+   presses "Allow" nothing is requested from Google. The choice lives in the
+   cookie p8consent (granted|denied, 6 months). "Cookie settings" in the
+   footer reopens the banner; declining after allowing deletes the _ga cookies. */
+(function () {
+  var id = document.body.getAttribute("data-ga");
+  var box = document.getElementById("consent");
+  if (!id || !box) return;
+  var secure = location.protocol === "https:" ? "; Secure" : "";
+  function choice() {
+    var m = document.cookie.match(/(?:^|;\s*)p8consent=(granted|denied)/);
+    return m && m[1];
+  }
+  function remember(v) {
+    document.cookie = "p8consent=" + v + "; Max-Age=15552000; Path=/; SameSite=Lax" + secure;
+  }
+  function load() {
+    if (window.__p8ga) return;
+    window.__p8ga = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+  }
+  function forget() {
+    var host = location.hostname, apex = host.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (!/^_ga/.test(n)) return;
+      ["", "; Domain=" + host, "; Domain=." + apex].forEach(function (d) {
+        document.cookie = n + "=; Max-Age=0; Path=/" + d;
+      });
+    });
+  }
+  var c = choice();
+  if (c === "granted") load();
+  else if (!c) box.hidden = false;
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-consent]");
+    if (!b) return;
+    var v = b.getAttribute("data-consent"), was = choice();
+    remember(v);
+    box.hidden = true;
+    if (v === "granted") load();
+    else if (was === "granted") { forget(); location.reload(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-cookie-settings]")) return;
+    e.preventDefault();
+    box.hidden = false;
+    var first = box.querySelector("button");
+    if (first) first.focus();
+  });
+})();

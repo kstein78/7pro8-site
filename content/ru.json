@@ -14,7 +14,14 @@
     "site_by": "Сайт —",
     "home": "Главная",
     "company_contacts": "Компания",
-    "contact_languages": "Языки"
+    "contact_languages": "Языки",
+    "privacy": "Политика конфиденциальности",
+    "cookie_settings": "Настройки cookie",
+    "consent_title": "Cookie аналитики",
+    "consent_text": "Мы хотели бы использовать Google Analytics, чтобы видеть, какие страницы полезны. Он ставит cookie и работает только с вашего согласия.",
+    "consent_more": "Подробнее",
+    "consent_accept": "Разрешить",
+    "consent_decline": "Отклонить"
   },
   "nav": [
     {

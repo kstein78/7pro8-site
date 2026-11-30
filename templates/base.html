@@ -126,7 +126,7 @@
 }
 </script>
 </head>
-<body data-page="{{ page.slug or 'home' }}" data-theme="{{ theme }}">
+<body data-page="{{ page.slug or 'home' }}" data-theme="{{ theme }}"{% if site.ga_id %} data-ga="{{ site.ga_id }}"{% endif %}>
 <a class="skip" href="#main">{{ data.ui.skip }}</a>
 
 <header class="masthead">
@@ -213,6 +213,9 @@
       {# The entity is from 2023; a range back to 2007 would claim copyright
          for years in which this company did not exist. #}
       <p class="colophon__copy">© {{ build_year }} {{ site.legal_name }}</p>
+      {% if data.pages|selectattr('slug', 'equalto', 'privacy')|list %}
+      <p class="colophon__legal"><a href="/{{ lang }}/privacy/">{{ data.ui.privacy }}</a>{% if site.ga_id %} · <a href="/{{ lang }}/privacy/#analytics" data-cookie-settings>{{ data.ui.cookie_settings }}</a>{% endif %}</p>
+      {% endif %}
       {% if site.photo_credit %}
       <p class="colophon__copy">{{ data.ui.photo_credit }} {{ site.photo_credit }}</p>
       {% endif %}
@@ -225,6 +228,18 @@
 </footer>
 
 {% if preview %}<p class="previewmark">preview</p>{% endif %}
+{% if site.ga_id %}
+{# Consent for Google Analytics. Nothing from Google loads until "Allow";
+   both buttons look the same on purpose (no nudging). See site.js. #}
+<div class="consent" id="consent" role="region" aria-label="{{ data.ui.consent_title }}" hidden>
+  <p class="consent__title">{{ data.ui.consent_title }}</p>
+  <p class="consent__text">{{ data.ui.consent_text }} <a href="/{{ lang }}/privacy/#analytics">{{ data.ui.consent_more }}</a></p>
+  <div class="consent__actions">
+    <button type="button" class="btn btn--quiet" data-consent="granted">{{ data.ui.consent_accept }}</button>
+    <button type="button" class="btn btn--quiet" data-consent="denied">{{ data.ui.consent_decline }}</button>
+  </div>
+</div>
+{% endif %}
 <script src="/static/js/site.js" defer></script>
 </body>
 </html>
