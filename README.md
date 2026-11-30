@@ -51,8 +51,8 @@ tools/
   extract_founder_images.py  collects the founder-page archive photography
   add_founder_page.py        builds the founder page structure and placeholder copy
 deploy/
-  Caddyfile        recommended server config
-  nginx.conf       alternative
+  7pro8.rs.caddy         Caddy site blocks (imported; never the whole Caddyfile)
+  nginx-7pro8.rs.conf    nginx server blocks, if nginx is what runs on the server
 dist/              generated — not committed
 preview/           generated single-file previews — not committed
 ```
@@ -217,22 +217,42 @@ production does none of that.
 
 ### One-time setup on the Hetzner server
 
+**The server (204.168.150.18) already runs other projects.** Everything below
+adds 7pro8.rs next to them and changes nothing else: no package that grabs
+ports 80/443, no overwritten config, no restart — only reloads after a
+config test. First look at what is there:
+
 ```bash
-# as root
-apt update && apt install -y caddy rsync
+# as root — read only
+ss -ltnp '( sport = :80 or sport = :443 )'      # who serves the web: caddy, nginx, docker/traefik…?
+ls /etc/caddy /etc/nginx/sites-enabled 2>/dev/null
+df -h / && free -m
+```
+
+- **Caddy already runs** → its config gets `deploy/7pro8.rs.caddy` via import
+  (instructions at the top of that file).
+- **nginx already runs** → `deploy/nginx-7pro8.rs.conf` (instructions in the file).
+- **Something else on 80/443** (Docker, Traefik, Apache…) → stop here and route
+  7pro8.rs through that proxy to `/srv/7pro8/current`; do not install a second
+  web server, it would fight for the ports and take the other sites down.
+- **Nothing on 80/443** → `apt install -y caddy`, then as for Caddy.
+
+The site's own files and user, the same in every case:
+
+```bash
 mkdir -p /srv/7pro8/releases
-adduser --disabled-password --gecos "" deploy
+adduser --disabled-password --gecos "" deploy      # skip if the user exists
 mkdir -p /home/deploy/.ssh
 # paste the deploy key's public half into /home/deploy/.ssh/authorized_keys
 chown -R deploy:deploy /srv/7pro8 /home/deploy/.ssh
 chmod 700 /home/deploy/.ssh && chmod 600 /home/deploy/.ssh/authorized_keys
-
-cp deploy/Caddyfile /etc/caddy/Caddyfile
-systemctl reload caddy
+command -v rsync || apt install -y rsync
 ```
 
-Point the DNS A and AAAA records for `7pro8.com` and `www.7pro8.com` at the
-server. Caddy issues the certificate on the first request.
+The deploy user can write only to `/srv/7pro8`; a deploy never touches the web
+server's configuration or any other project. A broken build cannot go live
+either: the workflow checks the links first and switches the `current`
+symlink only after a complete upload.
 
 ### One-time setup on GitHub
 
@@ -280,7 +300,7 @@ Old Squarespace URLs worth redirecting, since they may be linked from elsewhere:
 | `/contact` | `/contact/` |
 
 Nothing to add by hand: `build.py` writes the list into every release as
-`_redirects.caddy` and `deploy/Caddyfile` imports it. Every old address also has
+`_redirects.caddy` and `deploy/7pro8.rs.caddy` imports it. Every old address also has
 a small redirect page, so the links survive on a host without redirect rules.
 
 ---
@@ -384,7 +404,7 @@ and `dist/_redirects.caddy` with proper 301 rules to paste into the Caddyfile.
 
 ## A relative-URL copy for previews
 
-`dist/` uses root-absolute links, which is correct for 7pro8.com but breaks on
+`dist/` uses root-absolute links, which is correct for 7pro8.rs but breaks on
 any sub-path. `python tools/make_relative.py` writes `dist-relative/` with every
 internal link relative and pointing at an explicit `index.html`, and copies only
 the images actually used — that is the copy published for review.

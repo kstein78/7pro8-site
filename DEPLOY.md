@@ -4,7 +4,7 @@ Two targets, in the order they are needed:
 
 1. **GitHub Pages** — the temporary address, for showing the site to the
    founders before the domain is arranged. Rebuilds on every push.
-2. **Hetzner + 7pro8.com** — production. Manual, and only once the server and
+2. **Hetzner + 7pro8.rs** — production. Manual, and only once the server and
    the domain are ready.
 
 ---
@@ -126,75 +126,59 @@ For Cloudflare Pages: connect the repository, set the build command to
 the output directory to `dist-relative`, then add an Access policy over the
 `*.pages.dev` hostname.
 
-## 4. Production: Hetzner + 7pro8.com
+## 4. Production: Hetzner + 7pro8.rs
 
-Decided on 13 Nov 2026. Squarespace cannot serve a generated static site — it
-stays only as the registrar and the DNS panel of the domain. The Hetzner path
-is already in the repository and was tested locally (`deploy/Caddyfile` served
-the built site: pages 200, `/contact` → `/contact/`, old Squarespace addresses
-301 to their new pages, unknown address → the 404 page, apex → www).
+Since 30 Nov 2026 the site lives on **www.7pro8.rs** (the apex redirects to
+www). The old 7pro8.com stays on Squarespace, separate and not linked.
 
-What the DNS of 7pro8.com holds today (looked up on 13 Nov 2026):
+DNS (Hetzner DNS, checked 30 Nov 2026 via dns.google):
 
-| Record | Value | Meaning |
-|---|---|---|
-| NS | `ns01–04.squarespacedns.com`, `dns1–4.p01.nsone.net` | records are edited in the Squarespace domain panel |
-| A `@` | four Squarespace addresses (198.49.23.144/145, 198.185.159.144/145) | the old site |
-| CNAME `www` | `ext-sq.squarespace.com` | the old site |
-| MX | Google (`aspmx.l.google.com` + alt1–4) | mail is already pointed at Google |
-| TXT `@` | `google-site-verification=…` | the domain was verified with Google once |
-| SPF, DKIM, DMARC | none | mail from @7pro8.com would not be trusted |
+| Record | Value |
+|---|---|
+| NS | hydrogen.ns.hetzner.com, oxygen.ns.hetzner.com, helium.ns.hetzner.de |
+| A `@`, A `www` | 204.168.150.18 |
+| AAAA `@`, AAAA `www` | 2a01:4f9:c013:6b72::1 |
+
+**The server also runs other projects.** The rule for every step: add, never
+replace; test the config, then *reload* — never restart, never overwrite a
+shared file. See README.md, "One-time setup on the Hetzner server".
 
 ### The order of work
 
-1. **Server.** The smallest Hetzner Cloud server with Ubuntu is enough for a
-   static site. Run the block from README.md, "One-time setup on the Hetzner
-   server" (Caddy, the `deploy` user, `/srv/7pro8`, `deploy/Caddyfile`).
-2. **Repository secrets** (Settings → Secrets and variables → Actions):
-   `SSH_PRIVATE_KEY`, `SSH_HOST`, `SSH_USER`, `SSH_KNOWN_HOSTS`.
-3. **First deploy, before touching DNS.** Actions → Deploy to Hetzner
-   (production) → Run workflow. Check the result on the server itself, with the
-   domain pinned to the new address:
-   `curl -I --resolve www.7pro8.com:80:<server IP> http://www.7pro8.com/`
-4. **Switch the domain** in the Squarespace DNS panel — only these two, the
-   mail records stay as they are:
-   - A `@` → the server's IPv4 (remove the four Squarespace addresses);
-     AAAA `@` → its IPv6, if the server has one
-   - `www`: remove the CNAME, add A (and AAAA) → the same server
-   Caddy obtains the certificate on the first request after the records resolve.
-5. **Check:** `https://www.7pro8.com/robots.txt` reads `Allow: /`;
-   `https://7pro8.com/` lands on `https://www.7pro8.com/`;
-   `https://www.7pro8.com/main/range-rover-long-a1` lands on the Range Rover
-   page. The old addresses need no manual step any more: the Caddyfile imports
-   the list from the release.
-6. **Search.** Add the property in Google Search Console (the domain is
-   verifiable by the same kind of TXT record), submit
-   `https://www.7pro8.com/sitemap.xml`. Then switch the GitHub Pages preview
-   off, or leave it — it is `noindex` and cannot compete.
-7. **Afterwards:** add the `push:` trigger back to
-   `.github/workflows/deploy-hetzner.yml` so every push to `main` publishes.
+1. **Look first** (read only): what serves ports 80/443, where its site
+   configs live, free disk and memory. Choose Caddy import, nginx server block
+   or the existing proxy accordingly (README.md).
+2. **Site directory and deploy user**: `/srv/7pro8/releases`, user `deploy`
+   with only the deploy key.
+3. **Repository secrets** (Settings → Secrets and variables → Actions):
+   `SSH_PRIVATE_KEY`, `SSH_HOST` = 204.168.150.18, `SSH_USER` = deploy,
+   `SSH_KNOWN_HOSTS` = output of `ssh-keyscan -H 204.168.150.18`.
+4. **First deploy**: Actions → Deploy to Hetzner (production) → Run workflow.
+   It only writes `/srv/7pro8/releases/<time>` and switches `/srv/7pro8/current`.
+5. **Web server config for 7pro8.rs** — only after `current` exists:
+   Caddy: `deploy/7pro8.rs.caddy`; nginx: `deploy/nginx-7pro8.rs.conf`
+   (each file starts with its exact commands, `validate`/`-t` before reload).
+6. **Check the other projects still answer** (each of their domains, `curl -I`),
+   then this one: `https://www.7pro8.rs/robots.txt` reads `Allow: /`,
+   `https://7pro8.rs/` lands on `https://www.7pro8.rs/`.
+7. **Automatic deploys**: add `push: branches: [main]` back to
+   `.github/workflows/deploy-hetzner.yml`.
+8. **Search**: Google Search Console and Bing Webmaster Tools — verify the
+   domain with a TXT record in Hetzner DNS, submit
+   `https://www.7pro8.rs/sitemap.xml`.
 
-Keep the Squarespace *domain* registration; the Squarespace *site* subscription
-can end once the photographs are downloaded from its CDN (see IMAGES.md) and
-the new site has been live for a few days.
+Rollback (no other site is affected): point `current` at the previous release:
 
-### Mail on @7pro8.com
+```bash
+ln -sfn /srv/7pro8/releases/<previous> /srv/7pro8/current.tmp
+mv -Tf /srv/7pro8/current.tmp /srv/7pro8/current
+```
 
-Independent of the site: the MX records do not change in step 4.
+### Mail
 
-1. Find out whether a Google Workspace account for 7pro8.com already exists
-   (the MX and the verification record date from 2023). If it does, add the
-   users there; if not, sign up for Workspace with this domain.
-2. Mailboxes for Kosta, Iliya and Evgenii; `info@` as an alias (aliases are
-   free) — that is the address the site should show.
-3. DNS, in the Squarespace panel:
-   - TXT `@` → `v=spf1 include:_spf.google.com ~all`
-   - TXT `google._domainkey` → the DKIM key generated in the Google Admin
-     console (Apps → Google Workspace → Gmail → Authenticate email)
-   - TXT `_dmarc` → `v=DMARC1; p=none; rua=mailto:dmarc@7pro8.com`; after two
-     to four weeks of clean reports, `p=quarantine`
-4. In the repository: `email` in `content/site.json`, and the form endpoint
-   (OPEN-ITEMS.md).
+Not decided yet (provider and the domain for the mailbox). Until then the site
+shows 7pro8design@gmail.com. Mail records for 7pro8.rs go into Hetzner DNS
+and do not interfere with the A/AAAA records of the site.
 
 ## Local checks before pushing
 
