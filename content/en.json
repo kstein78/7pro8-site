@@ -111,6 +111,17 @@
           }
         },
         {
+          "type": "gallery",
+          "align": "center",
+          "items": [
+            {
+              "src": "manufacturing/assembly-line.jpg",
+              "alt": "Series assembly: partitions move through the shop one after another",
+              "caption": "Series assembly: partitions move through the shop one after another"
+            }
+          ]
+        },
+        {
           "type": "grid",
           "cols": 2,
           "title": "Two classes of solution",
@@ -510,6 +521,21 @@
               "src": "manufacturing/v-class-assembly.jpg",
               "alt": "V-Class partitions on the assembly line",
               "caption": "V-Class partitions on the assembly line — series production from tooling"
+            },
+            {
+              "src": "manufacturing/partition-frame.jpg",
+              "alt": "Partition structural frame with the glass lift mechanisms",
+              "caption": "Partition structural frame with the glass lift mechanisms"
+            },
+            {
+              "src": "manufacturing/composite-moulding.jpg",
+              "alt": "Moulding a composite part in the production mould",
+              "caption": "Moulding a composite part in the production mould"
+            },
+            {
+              "src": "manufacturing/3d-printing.jpg",
+              "alt": "3D printing a part",
+              "caption": "3D printing a part"
             }
           ]
         },
@@ -1493,7 +1519,7 @@
               "One-off work"
             ],
             [
-              "Executive limousine",
+              "ZiL-41047",
               "2008",
               "1",
               "One-off work"
@@ -1582,8 +1608,7 @@
               "460",
               ""
             ]
-          ],
-          "footnote": "Current rate: 30 to 40 complex partitions a year, mostly V-Class with one or two Sprinter; 3 to 4 simple partitions a year on Maybach and Range Rover."
+          ]
         },
         {
           "type": "cta",
@@ -1757,6 +1782,23 @@
           ]
         },
         {
+          "type": "gallery",
+          "cols": 2,
+          "title": "Pre-assembly and inspection",
+          "items": [
+            {
+              "src": "manufacturing/assembly-team.jpg",
+              "alt": "Kits in pre-assembly",
+              "caption": "Kits in pre-assembly"
+            },
+            {
+              "src": "manufacturing/kits-in-work.jpg",
+              "alt": "Every kit carries its own number and build sheet",
+              "caption": "Every kit carries its own number and build sheet"
+            }
+          ]
+        },
+        {
           "type": "metrics",
           "tone": "dark",
           "items": [
@@ -1873,10 +1915,6 @@
             {
               "value": "450+",
               "label": "Kits delivered to clients"
-            },
-            {
-              "value": "30–40",
-              "label": "Complex partitions a year — current rate"
             }
           ]
         },
