@@ -50,9 +50,6 @@ tools/
   extract_deck_images.py     crops photography out of the presentation slides
   extract_founder_images.py  collects the founder-page archive photography
   add_founder_page.py        builds the founder page structure and placeholder copy
-deploy/
-  7pro8.rs.caddy         Caddy site blocks (imported; never the whole Caddyfile)
-  nginx-7pro8.rs.conf    nginx server blocks, if nginx is what runs on the server
 dist/              generated — not committed
 preview/           generated single-file previews — not committed
 ```
@@ -215,68 +212,24 @@ setup it refers to.
 corner. Use it for any staging host. The plain `python build.py` used for
 production does none of that.
 
-### One-time setup on the Hetzner server
+### Production: www.7pro8.rs
 
-**The server (204.168.150.18) already runs other projects.** Everything below
-adds 7pro8.rs next to them and changes nothing else: no package that grabs
-ports 80/443, no overwritten config, no restart — only reloads after a
-config test. First look at what is there:
+Production is **www.7pro8.rs** on the shared Hetzner server (204.168.150.18), with the
+same scheme as stein.today and the other sites there — no keys, no secrets, nothing to type
+on the server:
 
-```bash
-# as root — read only
-ss -ltnp '( sport = :80 or sport = :443 )'      # who serves the web: caddy, nginx, docker/traefik…?
-ls /etc/caddy /etc/nginx/sites-enabled 2>/dev/null
-df -h / && free -m
+```
+push to main ─► .github/workflows/deploy.yml: build, check links, ready files → branch "live" (+ version.txt)
+server, every minute: github.com/kstein78/rakovac.rs → deploy/7pro8-update pulls "live",
+                      switches /srv/rakovac/7pro8/current (Caddy block www.7pro8.rs in deploy/Caddyfile)
+job "live" waits until https://www.7pro8.rs/version.txt shows the commit
 ```
 
-- **Caddy already runs** → its config gets `deploy/7pro8.rs.caddy` via import
-  (instructions at the top of that file).
-- **nginx already runs** → `deploy/nginx-7pro8.rs.conf` (instructions in the file).
-- **Something else on 80/443** (Docker, Traefik, Apache…) → stop here and route
-  7pro8.rs through that proxy to `/srv/7pro8/current`; do not install a second
-  web server, it would fight for the ports and take the other sites down.
-- **Nothing on 80/443** → `apt install -y caddy`, then as for Caddy.
-
-The site's own files and user, the same in every case:
-
-```bash
-mkdir -p /srv/7pro8/releases
-adduser --disabled-password --gecos "" deploy      # skip if the user exists
-mkdir -p /home/deploy/.ssh
-# paste the deploy key's public half into /home/deploy/.ssh/authorized_keys
-chown -R deploy:deploy /srv/7pro8 /home/deploy/.ssh
-chmod 700 /home/deploy/.ssh && chmod 600 /home/deploy/.ssh/authorized_keys
-command -v rsync || apt install -y rsync
-```
-
-The deploy user can write only to `/srv/7pro8`; a deploy never touches the web
-server's configuration or any other project. A broken build cannot go live
-either: the workflow checks the links first and switches the `current`
-symlink only after a complete upload.
-
-### One-time setup on GitHub
-
-Create the repository, push, then add four repository secrets under
-Settings → Secrets and variables → Actions:
-
-| Secret | Value |
-|---|---|
-| `SSH_PRIVATE_KEY` | private half of a deploy-only ed25519 key |
-| `SSH_HOST` | server hostname or IP |
-| `SSH_USER` | `deploy` |
-| `SSH_KNOWN_HOSTS` | output of `ssh-keyscan -H <host>` |
-
-`.github/workflows/deploy-hetzner.yml` is deliberately manual (Actions → Run
-workflow) so it cannot fail while there is no server yet; the comment at the top
-of the file says how to make it automatic. It builds the site, checks the links,
-and rsyncs it to a timestamped release directory. The `current` symlink is switched
-atomically, so a half-uploaded build is never served, and the last five releases
-are kept for instant rollback:
-
-```bash
-ln -sfn /srv/7pro8/releases/<previous> /srv/7pro8/current.tmp
-mv -Tf /srv/7pro8/current.tmp /srv/7pro8/current
-```
+The server-side files live in the **rakovac.rs** repository (deploy/7pro8-update, the Caddy
+block, the cron line in deploy/build.sh). The server applies a changed Caddyfile only if
+`caddy validate` accepts it, so a mistake there never takes the other sites down.
+A broken build keeps the previous version live. Rollback: revert the commit on GitHub.
+Log on the server: `/srv/rakovac/7pro8/update.log`.
 
 ### Migrating away from Squarespace
 
@@ -300,7 +253,7 @@ Old Squarespace URLs worth redirecting, since they may be linked from elsewhere:
 | `/contact` | `/contact/` |
 
 Nothing to add by hand: `build.py` writes the list into every release as
-`_redirects.caddy` and `deploy/7pro8.rs.caddy` imports it. Every old address also has
+`_redirects.caddy` (not used on 7pro8.rs). Every old address also has
 a small redirect page, so the links survive on a host without redirect rules.
 
 ---

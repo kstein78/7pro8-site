@@ -1,0 +1,79 @@
+# www.7pro8.rs — the same scheme as stein.today and the other sites on the Hetzner server:
+# build on every push and PR; on main the ready site goes to branch "live" (with version.txt).
+# The server pulls "live" every minute and switches to it (github.com/kstein78/rakovac.rs →
+# deploy/7pro8-update, Caddy block in deploy/Caddyfile). No secrets: the repo is public.
+# Job "live" then waits until https://www.7pro8.rs/version.txt shows this commit.
+name: Deploy to www.7pro8.rs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build the site (production)
+        run: python build.py
+
+      - name: Check internal links
+        run: python tools/check_links.py
+
+      - name: Leave the working files out of the live site
+        run: rm -rf dist/_photos dist/_untranslated-*.txt dist/_missing-images.txt dist/_redirects.caddy
+
+      - name: Publish to branch "live"
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s\n' "$GITHUB_SHA" > dist/version.txt
+          cd dist
+          git init -q -b live
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Build of $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
+          echo "branch live = build of $GITHUB_SHA"
+
+  live:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Wait until www.7pro8.rs serves this commit
+        run: |
+          url=https://www.7pro8.rs/version.txt
+          get() { curl -fsS --max-time 15 "$url?t=$(date +%s%N)" 2>/dev/null | head -1 || true; }
+          live=$(get)
+          if ! printf '%s' "$live" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::notice::www.7pro8.rs does not serve version.txt yet (server block not live). Nothing to check."
+            exit 0
+          fi
+          for i in $(seq 1 40); do
+            if [ "$live" = "$GITHUB_SHA" ]; then echo "www.7pro8.rs is live with $live"; exit 0; fi
+            sleep 15
+            live=$(get)
+          done
+          echo "::error::after 10 minutes www.7pro8.rs serves '${live:-nothing}', not $GITHUB_SHA. On the server: tail /srv/rakovac/7pro8/update.log"
+          exit 1

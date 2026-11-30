@@ -126,65 +126,30 @@ For Cloudflare Pages: connect the repository, set the build command to
 the output directory to `dist-relative`, then add an Access policy over the
 `*.pages.dev` hostname.
 
-## 4. Production: Hetzner + 7pro8.rs
+## 4. Production: www.7pro8.rs
 
-Since 30 Nov 2026 the site lives on **www.7pro8.rs** (the apex redirects to
-www). The old 7pro8.com stays on Squarespace, separate and not linked.
+Production is **www.7pro8.rs** on the shared Hetzner server (204.168.150.18), with the
+same scheme as stein.today and the other sites there — no keys, no secrets, nothing to type
+on the server:
 
-DNS (Hetzner DNS, checked 30 Nov 2026 via dns.google):
-
-| Record | Value |
-|---|---|
-| NS | hydrogen.ns.hetzner.com, oxygen.ns.hetzner.com, helium.ns.hetzner.de |
-| A `@`, A `www` | 204.168.150.18 |
-| AAAA `@`, AAAA `www` | 2a01:4f9:c013:6b72::1 |
-
-**The server also runs other projects.** The rule for every step: add, never
-replace; test the config, then *reload* — never restart, never overwrite a
-shared file. See README.md, "One-time setup on the Hetzner server".
-
-### The short way: deploy/server-setup.sh
-
-```bash
-sudo -i
-curl -fsSL https://raw.githubusercontent.com/kstein78/7pro8-site/main/deploy/server-setup.sh -o /root/7pro8-setup.sh
-bash /root/7pro8-setup.sh            # check only — changes nothing, prints what is on 80/443
-bash /root/7pro8-setup.sh install    # adds 7pro8.rs beside the other sites, prints the GitHub secrets
+```
+push to main ─► .github/workflows/deploy.yml: build, check links, ready files → branch "live" (+ version.txt)
+server, every minute: github.com/kstein78/rakovac.rs → deploy/7pro8-update pulls "live",
+                      switches /srv/rakovac/7pro8/current (Caddy block www.7pro8.rs in deploy/Caddyfile)
+job "live" waits until https://www.7pro8.rs/version.txt shows the commit
 ```
 
-The deploy workflow runs on every push to `main`; until the secrets exist it
-builds, checks and skips the upload.
+The server-side files live in the **rakovac.rs** repository (deploy/7pro8-update, the Caddy
+block, the cron line in deploy/build.sh). The server applies a changed Caddyfile only if
+`caddy validate` accepts it, so a mistake there never takes the other sites down.
+A broken build keeps the previous version live. Rollback: revert the commit on GitHub.
+Log on the server: `/srv/rakovac/7pro8/update.log`.
 
-### The order of work (what the script does, by hand)
+DNS (Hetzner DNS, checked 30 Nov 2026): NS hydrogen/oxygen.ns.hetzner.com, helium.ns.hetzner.de;
+A `@`/`www` 204.168.150.18; AAAA `@`/`www` 2a01:4f9:c013:6b72::1. Caddy gets the certificate itself.
 
-1. **Look first** (read only): what serves ports 80/443, where its site
-   configs live, free disk and memory. Choose Caddy import, nginx server block
-   or the existing proxy accordingly (README.md).
-2. **Site directory and deploy user**: `/srv/7pro8/releases`, user `deploy`
-   with only the deploy key.
-3. **Repository secrets** (Settings → Secrets and variables → Actions):
-   `SSH_PRIVATE_KEY`, `SSH_HOST` = 204.168.150.18, `SSH_USER` = deploy,
-   `SSH_KNOWN_HOSTS` = output of `ssh-keyscan -H 204.168.150.18`.
-4. **First deploy**: Actions → Deploy to Hetzner (production) → Run workflow.
-   It only writes `/srv/7pro8/releases/<time>` and switches `/srv/7pro8/current`.
-5. **Web server config for 7pro8.rs** — only after `current` exists:
-   Caddy: `deploy/7pro8.rs.caddy`; nginx: `deploy/nginx-7pro8.rs.conf`
-   (each file starts with its exact commands, `validate`/`-t` before reload).
-6. **Check the other projects still answer** (each of their domains, `curl -I`),
-   then this one: `https://www.7pro8.rs/robots.txt` reads `Allow: /`,
-   `https://7pro8.rs/` lands on `https://www.7pro8.rs/`.
-7. **Automatic deploys**: add `push: branches: [main]` back to
-   `.github/workflows/deploy-hetzner.yml`.
-8. **Search**: Google Search Console and Bing Webmaster Tools — verify the
-   domain with a TXT record in Hetzner DNS, submit
-   `https://www.7pro8.rs/sitemap.xml`.
-
-Rollback (no other site is affected): point `current` at the previous release:
-
-```bash
-ln -sfn /srv/7pro8/releases/<previous> /srv/7pro8/current.tmp
-mv -Tf /srv/7pro8/current.tmp /srv/7pro8/current
-```
+After launch: Google Search Console and Bing Webmaster Tools — verify the domain with a TXT
+record in Hetzner DNS, submit `https://www.7pro8.rs/sitemap.xml`.
 
 ### Mail
 
