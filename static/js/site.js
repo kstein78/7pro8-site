@@ -2,6 +2,17 @@
 (function () {
   "use strict";
 
+  /* --- remembered language (30 Nov 2026) ----------------------------------
+     A language picked in the switcher is kept for a year: the site root then
+     opens in it (Caddy reads the cookie; templates/root.html as a fallback).
+     A preference the visitor set, not tracking: one value, this site only.  */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-setlang]"), function (a) {
+    a.addEventListener("click", function () {
+      document.cookie = "p8lang=" + a.getAttribute("data-setlang") +
+        "; Max-Age=31536000; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+    });
+  });
+
   /* --- mobile navigation ------------------------------------------------ */
   var toggle = document.querySelector(".navtoggle");
   var nav = document.getElementById("primary-nav");

@@ -69,13 +69,13 @@ background.
 
 ## Languages
 
-Three public languages (EN, DE, SR) plus a hidden Russian file:
+Three public languages (EN, DE, SR) plus a hidden Russian file. Since 30 Nov 2026 every language has a prefix and the root `/` only picks one: the language chosen before in the switcher (cookie `p8lang`, a year), otherwise the browser's first language (sr/hr/bs/sh/cnr/me → `/sr/`, de → `/de/`, else `/en/`). Caddy does it on the server (rakovac.rs repo, deploy/Caddyfile), `templates/root.html` in JS as a fallback. Old English addresses at the root redirect to `/en/…`.
 
 Pages with `"draft": true` (the full founders page at `/founders/full/`) are built only in preview builds — never in production, never in the sitemap.
 
 | Language | URL prefix | Source |
 |---|---|---|
-| English | `/` | `content/en.json` — the master text |
+| English | `/en/` | `content/en.json` — the master text |
 | German | `/de/` | generated: `content/en.json` + `content/i18n/de*.json` |
 | Russian | — | `content/ru.json` — **hidden since 30 Nov 2026**: `"hidden": true` in site.json, not built (`SITE_ALL_LANGS=1` builds it locally) |
 | Serbian (Latin) | `/sr/` | generated: `content/en.json` + `content/i18n/sr*.json` |

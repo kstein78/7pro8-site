@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7pro8 — privacy partitions for luxury vehicles</title>
+<meta name="description" content="Privacy partitions for premium vehicles: design, engineering, tooling and series production. Srpski · English · Deutsch.">
+{% if preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% set base = site.base_url.rstrip('/') %}
+{% for l in langs %}
+<link rel="alternate" hreflang="{{ l.html_lang or l.code }}" href="{{ base }}/{{ l.code }}/">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ base }}/">
+<script>
+/* Language of the site root (30 Nov 2026). The web server (Caddy, deploy/Caddyfile
+   in the rakovac.rs repo) normally does this before the page loads; this is the
+   same rule for hosts without it. 1) the language the visitor chose before
+   (cookie p8lang, set by the language switcher), 2) the browser's first language:
+   Serbian, Croatian, Bosnian, Montenegrin -> sr, German -> de, everything else -> en. */
+(function () {
+  var m = /(?:^|;\s*)p8lang=(sr|en|de)(?:;|$)/.exec(document.cookie), l = m && m[1];
+  if (!l) {
+    var c = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+    l = /^(sr|hr|bs|sh|cnr|me)\b/.test(c) ? "sr" : /^de\b/.test(c) ? "de" : "{{ default_lang }}";
+  }
+  location.replace(l + "/");
+})();
+</script>
+<link rel="stylesheet" href="/static/css/site.css">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main id="main">
+  <section class="pagehead">
+    <div class="shell pagehead__inner">
+      <p class="eyebrow">7pro8</p>
+      <h1 class="pagehead__title">Privacy partitions</h1>
+      <ul class="list">
+        {% for l in langs %}
+        <li><a href="/{{ l.code }}/" hreflang="{{ l.html_lang or l.code }}" data-setlang="{{ l.code }}">{{ l.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</main>
+<script src="/static/js/site.js" defer></script>
+</body>
+</html>
