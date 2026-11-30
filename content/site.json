@@ -1,8 +1,8 @@
 {
-  "_comment": "Shared, language-independent configuration. Legal data comes from the Serbian business register (APR) entry for 7PRO8 DOO Rakovac; contact data from the register and the current 7pro8.com. Only form_endpoint is still TODO.",
+  "_comment": "Shared, language-independent configuration. Legal data comes from the Serbian business register (APR) entry for 7PRO8 DOO Rakovac. The site lives on 7pro8.rs (30 Nov 2026); the old 7pro8.com stays separate and is not linked. Only form_endpoint is still TODO.",
   "name": "7pro8",
   "legal_name": "7PRO8 DOO Rakovac",
-  "base_url": "https://www.7pro8.com",
+  "base_url": "https://www.7pro8.rs",
   "founded": "2007",
   "email": "7pro8design@gmail.com",
   "phone": "+381 63 8027259",
@@ -42,12 +42,13 @@
     {
       "code": "ru",
       "label": "Русский",
-      "locale": "ru_RU"
+      "locale": "ru_RU",
+      "hidden": true,
+      "_comment": "Hidden 30 Nov 2026 (Kosta): not built, not in the switcher, hreflang or sitemap. content/ru.json is kept and edited; SITE_ALL_LANGS=1 builds it locally."
     }
   ],
   "redirects": {
     "founder/": "founders/",
-    "ru/founder/": "ru/founders/",
     "main/maybach-x222-a1/": "portfolio/mercedes-maybach-s-class-x222/",
     "main/mercedes-benz-sprinter/": "portfolio/mercedes-benz-sprinter/",
     "main/mercedes-benz-v-class-a1/": "portfolio/mercedes-benz-v-class-line-2/",
@@ -63,7 +64,7 @@
   "registered": "2023-03-31",
   "activity_code": "2932",
   "activity_name": "Manufacture of other parts and accessories for motor vehicles",
-  "photo_credit": "© 7pro8.com",
+  "photo_credit": "© 7pro8.rs",
   "built_by": {
     "name": "Optilife",
     "url": "https://optilife.rs"
@@ -86,6 +87,35 @@
         "label": "Telegram",
         "href": "https://t.me/K_Stein"
       }
+    ]
+  },
+  "seo": {
+    "_comment": "Structured data (schema.org Organization) — what the company does and where it looks for partners; see templates/base.html.",
+    "knows_about": [
+      "Vehicle privacy partitions",
+      "Limousine partitions",
+      "Chauffeur partitions",
+      "Vehicle interior engineering",
+      "Vehicle conversion",
+      "Composite tooling",
+      "Mercedes-Benz V-Class partitions",
+      "Mercedes-Benz VLE partitions",
+      "Mercedes-Maybach partitions",
+      "Rolls-Royce partitions",
+      "Range Rover partitions"
+    ],
+    "area_served": [
+      "European Union",
+      "United Kingdom",
+      "United States",
+      "United Arab Emirates",
+      "Saudi Arabia",
+      "Middle East"
+    ],
+    "languages": [
+      "en",
+      "de",
+      "sr"
     ]
   }
 }

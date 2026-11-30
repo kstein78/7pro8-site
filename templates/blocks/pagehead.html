@@ -1,4 +1,4 @@
-<section class="pagehead">
+<section class="pagehead{% if block.image %} pagehead--figure{% endif %}">
   <div class="shell pagehead__inner">
     <p class="eyebrow">{{ block.kicker or page.title }}</p>
     <h1 class="pagehead__title">{{ block.title }}</h1>
@@ -11,4 +11,10 @@
     </dl>
     {% endif %}
   </div>
+  {% if block.image %}
+  <figure class="shell pagehead__figure">
+    <img src="{{ img(block.image.src, block.image.alt) }}" alt="{{ block.image.alt }}" width="2000" height="1271" fetchpriority="high">
+    {% if block.image.caption %}<figcaption>{{ block.image.caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
 </section>

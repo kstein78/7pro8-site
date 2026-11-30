@@ -1,15 +1,15 @@
-# Caddy configuration for 7pro8.com on a Hetzner VPS.
+# Caddy configuration for 7pro8.rs on a Hetzner VPS (DNS at Hetzner: A 204.168.150.18, AAAA 2a01:4f9:c013:6b72::1).
 # Caddy obtains and renews the TLS certificate automatically — nothing to set up.
 #
 # Install:  apt install caddy
 # Place at: /etc/caddy/Caddyfile
 # Reload:   systemctl reload caddy
 
-7pro8.com {
-    redir https://www.7pro8.com{uri} permanent
+7pro8.rs {
+    redir https://www.7pro8.rs{uri} permanent
 }
 
-www.7pro8.com {
+www.7pro8.rs {
     root * /srv/7pro8/current
     encode zstd gzip
 

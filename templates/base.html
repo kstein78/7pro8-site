@@ -8,7 +8,7 @@
 {% set _t = page.title_tag or page.title %}
 <title>{{ _t }}{% if page.slug and site.name not in _t %} — {{ site.name }}{% endif %}</title>
 <meta name="description" content="{{ page.description|snippet }}">
-{% if preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if preview %}<meta name="robots" content="noindex, nofollow">{% elif page.noindex or page.draft %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
 <link rel="canonical" href="{{ site.base_url.rstrip('/') }}{{ page.url }}">
 {% for alt in alternates %}
 {% if alt.available %}
@@ -22,6 +22,9 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:locale" content="{{ lang_meta.locale }}">
+{% for other in site.languages if other.code != lang %}
+<meta property="og:locale:alternate" content="{{ other.locale }}">
+{% endfor %}
 <meta property="og:title" content="{{ page.title_tag or page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ site.base_url.rstrip('/') }}{{ page.url }}">
@@ -37,35 +40,91 @@
 <link rel="stylesheet" href="/static/css/site.css">
 <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
 
+{% set base = site.base_url.rstrip('/') %}
+{% set home_page = pages.get('') %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": {{ site.legal_name|tojson }},
-  "alternateName": {{ site.name|tojson }},
-  "url": {{ site.base_url|tojson }},
-  "logo": {{ (site.base_url.rstrip("/") + "/static/img/favicon.svg")|tojson }},
-  {# The Serbian entity was registered in 2023; 2007 is when the first
-     partition was built, which is a claim about the work, not about this
-     legal person. Structured data must carry the registry date. #}
-  "foundingDate": {{ (site.registered or site.founded)|tojson }},
-  {% if site.registration_no %}
-  "identifier": [
-    {"@type": "PropertyValue", "name": "Matični broj", "value": {{ site.registration_no|tojson }}},
-    {"@type": "PropertyValue", "name": "PIB", "value": {{ site.vat_no|tojson }}}
-  ],
-  {% endif %}
-  {% if site.vat_no %}"vatID": {{ site.vat_no|tojson }},{% endif %}
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": {{ site.address.street|tojson }},
-    "addressLocality": {{ site.address.city|tojson }},
-    "addressRegion": {{ site.address.municipality|tojson }},
-    "postalCode": {{ site.address.postcode|tojson }},
-    "addressCountry": {{ site.address.country_code|tojson }}
-  },
-  "email": {{ site.email|tojson }},
-  "telephone": {{ site.phone|tojson }}
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ (base ~ "/#organization")|tojson }},
+      "name": {{ site.legal_name|tojson }},
+      "alternateName": [{{ site.name|tojson }}, {{ site.legal_name_short|tojson }}],
+      "url": {{ (base ~ "/")|tojson }},
+      "logo": {{ (base ~ "/static/img/logo-7pro8.svg")|tojson }},
+      "image": {{ (base ~ img(site.share_image, site.name))|tojson }},
+      {% if home_page %}"description": {{ home_page.description|tojson }},{% endif %}
+      {# The Serbian entity was registered in 2023; 2007 is when the first
+         partition was built, which is a claim about the work, not about this
+         legal person. Structured data must carry the registry date. #}
+      "foundingDate": {{ (site.registered or site.founded)|tojson }},
+      {% if site.registration_no %}
+      "identifier": [
+        {"@type": "PropertyValue", "name": "Matični broj", "value": {{ site.registration_no|tojson }}},
+        {"@type": "PropertyValue", "name": "PIB", "value": {{ site.vat_no|tojson }}}
+      ],
+      {% endif %}
+      {% if site.vat_no %}"vatID": {{ site.vat_no|tojson }},{% endif %}
+      {% if site.activity_code %}"isicV4": {{ site.activity_code|tojson }},{% endif %}
+      {% if site.seo %}
+      "knowsAbout": {{ site.seo.knows_about|tojson }},
+      "areaServed": {{ site.seo.area_served|tojson }},
+      "knowsLanguage": {{ site.seo.languages|tojson }},
+      {% endif %}
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ site.address.street|tojson }},
+        "addressLocality": {{ site.address.city|tojson }},
+        "addressRegion": {{ site.address.municipality|tojson }},
+        "postalCode": {{ site.address.postcode|tojson }},
+        "addressCountry": {{ site.address.country_code|tojson }}
+      },
+      "email": {{ site.email|tojson }},
+      "telephone": {{ site.phone|tojson }},
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": {{ site.phone|tojson }},
+        "email": {{ site.email|tojson }},
+        "availableLanguage": {{ (site.seo.languages if site.seo else [lang])|tojson }}
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ (base ~ "/#website")|tojson }},
+      "url": {{ (base ~ "/")|tojson }},
+      "name": {{ site.name|tojson }},
+      "publisher": {"@id": {{ (base ~ "/#organization")|tojson }}},
+      "inLanguage": {{ (lang_meta.html_lang or lang)|tojson }}
+    },
+    {
+      "@type": "WebPage",
+      "@id": {{ (base ~ page.url)|tojson }},
+      "url": {{ (base ~ page.url)|tojson }},
+      "name": {{ (page.title_tag or page.title)|tojson }},
+      "description": {{ (page.description or "")|tojson }},
+      "inLanguage": {{ (lang_meta.html_lang or lang)|tojson }},
+      "isPartOf": {"@id": {{ (base ~ "/#website")|tojson }}},
+      "about": {"@id": {{ (base ~ "/#organization")|tojson }}}
+      {%- if page.slug %},
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": {{ data.ui.home|tojson }}, "item": {{ (base ~ (home_page.url if home_page else "/"))|tojson }}}
+          {%- set parts = page.slug.split('/') %}
+          {%- for n in range(1, parts|length) %}
+          {%- set parent = pages.get(parts[:n]|join('/')) %}
+          {%- if parent %},
+          {"@type": "ListItem", "position": {{ loop.index + 1 }}, "name": {{ parent.title|tojson }}, "item": {{ (base ~ parent.url)|tojson }}}
+          {%- endif %}
+          {%- endfor %},
+          {"@type": "ListItem", "position": {{ parts|length + 1 }}, "name": {{ page.title|tojson }}}
+        ]
+      }
+      {%- endif %}
+    }
+  ]
 }
 </script>
 </head>

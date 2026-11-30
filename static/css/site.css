@@ -1106,3 +1106,14 @@ html.type-legible :is(.kicker, .eyebrow, .nav__list a, .langs a, .langs span,
 /* Footer: Konstantin Stein, business development (not on Russian pages) */
 .colophon__person { margin-top: 1.5rem; }
 .colophon__role { font-size: .8rem; opacity: .75; line-height: 1.5; max-width: 22ch; }
+
+/* ------------------------------------------------- pagehead with a figure */
+/* A lead image under the page heading (VLE renders, 30 Nov 2026): full shell
+   width, natural proportions, caption set like the other figure captions. */
+.pagehead__figure { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.pagehead__figure img { width: 100%; height: auto; display: block; }
+.pagehead__figure figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ivory-faint);
+}

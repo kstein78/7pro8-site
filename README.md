@@ -1,4 +1,4 @@
-# 7pro8.com
+# 7pro8 — www.7pro8.rs
 
 Static site for 7pro8 (7PRO8 DOO, Serbia). Every page is generated from JSON content
 files, so adding a language means translating one file rather than rewriting
@@ -72,13 +72,15 @@ background.
 
 ## Languages
 
-Four languages, 20 pages each, 80 pages in total:
+Three public languages (EN, DE, SR) plus a hidden Russian file:
+
+Pages with `"draft": true` (the full founders page at `/founders/full/`) are built only in preview builds — never in production, never in the sitemap.
 
 | Language | URL prefix | Source |
 |---|---|---|
 | English | `/` | `content/en.json` — the master text |
 | German | `/de/` | generated: `content/en.json` + `content/i18n/de*.json` |
-| Russian | `/ru/` | `content/ru.json` — written separately, not a translation |
+| Russian | — | `content/ru.json` — **hidden since 30 Nov 2026**: `"hidden": true` in site.json, not built (`SITE_ALL_LANGS=1` builds it locally) |
 | Serbian (Latin) | `/sr/` | generated: `content/en.json` + `content/i18n/sr*.json` |
 
 **How German and Serbian work.** Every human-readable string in `en.json` has a

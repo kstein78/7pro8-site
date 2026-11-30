@@ -1,7 +1,7 @@
 <section class="hero">
   <div class="hero__frame">
     <figure class="glass" data-glass>
-      <img src="{{ img(block.image.src, block.image.alt) }}" alt="{{ block.image.alt }}" width="2000" height="1200">
+      <img src="{{ img(block.image.src, block.image.alt) }}" alt="{{ block.image.alt }}" width="2000" height="1200" fetchpriority="high">
       <span class="glass__tint" aria-hidden="true"></span>
       <figcaption class="glass__bar">
         <span class="glass__caption">{{ block.image.caption }}</span>

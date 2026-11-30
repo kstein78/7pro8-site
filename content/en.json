@@ -12,7 +12,8 @@
     "sections": "Sections",
     "photo_credit": "Photographs",
     "site_by": "Website by",
-    "business_contact_role": "Business development & international partnerships"
+    "business_contact_role": "Business development & international partnerships",
+    "home": "Home"
   },
   "nav": [
     {
@@ -48,12 +49,12 @@
     {
       "slug": "",
       "title": "7pro8",
-      "title_tag": "7pro8 — interior partitions for premium vehicles",
+      "title_tag": "7pro8 — privacy partitions for luxury vehicles",
       "description": "Design, engineering and series production of privacy partitions for Mercedes-Benz, Mercedes-Maybach, Rolls-Royce, Range Rover and Cadillac. Over 450 kits delivered since 2007. A company in Serbia, delivering into the EU without customs duty.",
       "blocks": [
         {
           "type": "hero",
-          "title": "Privacy partitions, built in series",
+          "title": "Privacy partitions built in series",
           "lead": "We design, tool and manufacture interior partitions for premium vehicles, and supply them to dealers and conversion shops as a kit that is ready to trim and fit.",
           "actions": [
             {
@@ -225,8 +226,8 @@
             "href": "/vle/"
           },
           "image": {
-            "src": "home/vle-development.jpg",
-            "alt": "CAD model of a partition under development",
+            "src": "vle/render-front-purple.jpg",
+            "alt": "Render of the 7pro8 partition for the Mercedes-Benz VLE",
             "caption": "Two full-size partition lines from 2026, a lightweight version from 2027"
           }
         },
@@ -250,7 +251,7 @@
     {
       "slug": "product",
       "title": "Product",
-      "title_tag": "What a 7pro8 partition adds, and what it leaves alone",
+      "title_tag": "Vehicle privacy partition — what it adds and what it leaves alone",
       "description": "A privacy partition turns the rear of a premium car into a separate working compartment — without cutting the body, disturbing the airbags or voiding the interior.",
       "blocks": [
         {
@@ -364,8 +365,8 @@
     {
       "slug": "capabilities",
       "title": "Engineering",
-      "title_tag": "The full cycle in-house — design, engineering, tooling, production",
-      "description": "Design, engineering, tooling manufacture and production of interior partitions are handled by one team. One point of contact and one line of responsibility.",
+      "title_tag": "Vehicle interior engineering — design, CAD, tooling, production",
+      "description": "Engineering for your own interior project: 3D scanning, design, CAD surfaces and mechanisms, tooling and series production of partitions — one team, one point of contact, one line of responsibility.",
       "blocks": [
         {
           "type": "pagehead",
@@ -438,12 +439,12 @@
     {
       "slug": "manufacturing",
       "title": "Manufacturing",
-      "title_tag": "Why tooling matters more than craftsmanship",
+      "title_tag": "Tooling multiplies craftsmanship — how our partitions are made",
       "description": "Composites, metal work and 3D printing in-house. Every partition we build is formed from production tooling, so gaps, joints and mounting points repeat from the first kit to the two-hundredth.",
       "blocks": [
         {
           "type": "pagehead",
-          "title": "Why tooling matters more than craftsmanship",
+          "title": "Tooling multiplies craftsmanship",
           "lead": "A partition fitted by hand exists in a single copy: the next one will be different. Tooling is what lets the same result be repeated for as long as needed."
         },
         {
@@ -543,6 +544,14 @@
         {
           "type": "projects",
           "items": [
+            {
+              "href": "/vle/",
+              "title": "Mercedes-Benz VLE",
+              "meta": "Two full-size lines and VLE Lite · ready in 2027",
+              "tag": "In development",
+              "tag_kind": "dev",
+              "image": "vle/render-detail-amber.jpg"
+            },
             {
               "href": "/portfolio/mercedes-benz-v-class-line-1/",
               "title": "Mercedes-Benz V-Class / Metris — line 1",
@@ -1388,7 +1397,7 @@
     {
       "slug": "range",
       "title": "Availability",
-      "title_tag": "What 7pro8 can supply today — model programme and project history",
+      "title_tag": "Partitions available to order — models in series and in development",
       "description": "Models in series production, models ready to launch and models in development, with our complete project history from 2007 onwards.",
       "blocks": [
         {
@@ -1484,7 +1493,7 @@
               "One-off work"
             ],
             [
-              "ZiL-41047",
+              "Executive limousine",
               "2008",
               "1",
               "One-off work"
@@ -1622,7 +1631,12 @@
               "label": "Partner slots",
               "value": "Open"
             }
-          ]
+          ],
+          "image": {
+            "src": "vle/render-front-amber.jpg",
+            "alt": "Render of the Mercedes-Benz VLE partition: veneer, leather and contour lighting",
+            "caption": "Design render of the partition in development"
+          }
         },
         {
           "type": "split",
@@ -1636,6 +1650,23 @@
             "alt": "CAD development of the VLE partition",
             "caption": "Development runs on the same cycle as every other model: scan, surfaces, mechanisms, tooling"
           }
+        },
+        {
+          "type": "gallery",
+          "cols": 2,
+          "title": "First renders",
+          "items": [
+            {
+              "src": "vle/render-detail-purple.jpg",
+              "alt": "Veneer rail and contour lighting",
+              "caption": "Veneer rail and contour lighting"
+            },
+            {
+              "src": "vle/render-side-purple.jpg",
+              "alt": "Side module with umbrella stowage",
+              "caption": "Side module with umbrella stowage"
+            }
+          ]
         },
         {
           "type": "grid",
@@ -1684,12 +1715,13 @@
             }
           ]
         }
-      ]
+      ],
+      "share_image": "share/vle-share.jpg"
     },
     {
       "slug": "partners",
       "title": "Partners",
-      "title_tag": "Working with 7pro8 — scope, responsibilities and lead times",
+      "title_tag": "Partition kits for dealers and coachbuilders — working with 7pro8",
       "description": "How work with a 7pro8 partner is structured: what we deliver, what the partner does, production and delivery lead times, and why a kit shipped from Serbia reaches an EU partner with no customs duty.",
       "blocks": [
         {
@@ -1776,7 +1808,7 @@
           "type": "form",
           "anchor": "enquiry",
           "title": "Partner enquiry",
-          "subject": "Partner enquiry from 7pro8.com",
+          "subject": "Partner enquiry from 7pro8.rs",
           "body": [
             "We reply within two working days. If you would rather not use the form, write to us directly — the address is below and in the footer."
           ],
@@ -1852,7 +1884,7 @@
           "type": "split",
           "title": "A company in Serbia",
           "body": [
-            "Serbia has been a candidate for membership of the European Union since 2012, and its industrial goods have entered the Union free of customs duty since 2000 — a status later written into the Stabilisation and Association Agreement. Our working day runs on Central European Time, and we correspond in English, German, Serbian and Russian.",
+            "Serbia has been a candidate for membership of the European Union since 2012, and its industrial goods have entered the Union free of customs duty since 2000 — a status later written into the Stabilisation and Association Agreement. Our working day runs on Central European Time, and we correspond in English, German and Serbian.",
             "We are looking for partners in the European Union, the United Kingdom, the United States, the United Arab Emirates and elsewhere in the Middle East."
           ],
           "image": {
@@ -1886,6 +1918,56 @@
       "slug": "founders",
       "title": "Founders",
       "title_tag": "Evgenii Abramov and Ilya Bolshakov — founders of 7pro8",
+      "description": "Evgenii Abramov and Ilya Bolshakov, the founders of 7pro8: both in the industry since the early nineties, working as their own team since 2009 and as 7pro8 since 2015.",
+      "blocks": [
+        {
+          "type": "pagehead",
+          "kicker": "Founders",
+          "title": "Evgenii Abramov and Ilya Bolshakov",
+          "lead": "Both of us have been in the industry since the early nineties. We met at CARDI, worked together at Avtoganza, and in 2009 built our own engineering group. Since 2015 that group is 7pro8: our shared work, taken through to series.",
+          "meta": [
+            {
+              "label": "As our own team",
+              "value": "since 2009"
+            },
+            {
+              "label": "First partition",
+              "value": "2007"
+            },
+            {
+              "label": "7pro8 as a company",
+              "value": "since 2015"
+            }
+          ]
+        },
+        {
+          "type": "duo",
+          "people": [
+            {
+              "name": "Evgenii Abramov",
+              "role": "Founder",
+              "portrait": "founders/abramov.jpg",
+              "body": [
+                "Entered MAMI in 1992 and at the same time started work at CARDI, the institute's special design bureau (SKB MAMI): industrial design and one-off concept cars. Designer at AZLK, the Moscow car plant, in 1997–98, then back at CARDI from 1998, which is where he and Ilya met. In 2005–2007 the two of them worked together in Avtoganza's tuning department, on engineering and production, then both went back to CARDI, he now as its chief designer and lead project manager. In 2009 they set up the engineering and production group, formally on the staff of CarFashion, that this company grew out of."
+              ]
+            },
+            {
+              "name": "Ilya Bolshakov",
+              "role": "Founder",
+              "portrait": "founders/bolshakov.jpg",
+              "body": [
+                "An engineer by training: MAMI, 1988–92, internal combustion engines. He stayed on for five years to lecture in the Machine Parts and Mechanisms department, then worked in the paint shop at Lada Favorit. In 2000 he joined SKB MAMI (CARDI) as a model maker and design engineer, which is where he and Evgenii met. A year later he moved to SV-ART, where within two years he was chief design engineer.",
+                "Then A-Level, followed, alongside Evgenii, by Avtoganza's tuning department and CARDI again, and from 2009 the engineering and production group the two of them ran, formally on the staff of CarFashion. Fifteen years of engineering vehicle interiors inside the companies that built that industry in Russia. Since 2015, 7pro8."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "founders/full",
+      "title": "Founders",
+      "title_tag": "Founders — full version (draft)",
       "description": "Evgenii Abramov and Ilya Bolshakov have worked together since the early 2000s. A shared chronology: careers, the first partition in 2007, 7pro8 as a company since 2015.",
       "blocks": [
         {
@@ -2546,7 +2628,9 @@
             }
           ]
         }
-      ]
+      ],
+      "draft": true,
+      "noindex": true
     },
     {
       "slug": "fun",
@@ -2619,8 +2703,8 @@
     {
       "slug": "contact",
       "title": "Contact",
-      "title_tag": "Contact 7pro8 — Serbia",
-      "description": "Contact 7pro8: address, email and telephone. Partner enquiries are answered within two working days.",
+      "title_tag": "Contact 7pro8 — order a partition or interior engineering",
+      "description": "Contact 7pro8 in Serbia to order privacy partitions or engineering for your own vehicle interior project. Partner enquiries are answered within two working days.",
       "blocks": [
         {
           "type": "pagehead",
@@ -2631,7 +2715,7 @@
           "type": "split",
           "body": [
             "Registered office: 7PRO8 DOO Rakovac, Beočinski put 2, 21299 Rakovac, Serbia.",
-            "Working hours are 08:00 to 17:00 Central European Time, Monday to Friday. We correspond in English, German, Serbian and Russian.",
+            "Working hours are 08:00 to 17:00 Central European Time, Monday to Friday. We correspond in English, German and Serbian.",
             "Full postal address, company registration number, VAT number and telephone are in the footer of every page."
           ],
           "action": {

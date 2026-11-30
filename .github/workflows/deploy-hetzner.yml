@@ -1,6 +1,6 @@
 name: Deploy to Hetzner (production)
 
-# The real site on 7pro8.com. Deliberately manual: run it from the Actions tab
+# The real site on www.7pro8.rs. Deliberately manual: run it from the Actions tab
 # when the server and the domain are ready. Until then the GitHub Pages preview
 # (pages.yml) is the one that runs on every push, so nothing here can fail for
 # want of a server.
