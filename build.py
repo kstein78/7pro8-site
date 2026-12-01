@@ -219,6 +219,8 @@ def build():
 
     # static assets
     shutil.copytree(STATIC, DIST / "static", dirs_exist_ok=True)
+    # /favicon.ico at the root: browsers and search engines ask for it there.
+    shutil.copy2(STATIC / "favicon.ico", DIST / "favicon.ico")
 
     all_urls = []
     page_template = env.get_template("page.html")
