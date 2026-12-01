@@ -26,7 +26,8 @@ def main():
             if target.startswith("/static/"):
                 if not (DIST / target.lstrip("/")).exists():
                     bad.append((str(f.relative_to(DIST)), href, "missing asset"))
-            elif target not in pages:
+            elif target not in pages and not (DIST / target.lstrip("/")).is_file():
+                # a page, or a real file at the root such as /favicon.ico
                 bad.append((str(f.relative_to(DIST)), href, "no such page"))
 
     print(f"{DIST.name}: {len(pages)} pages")
