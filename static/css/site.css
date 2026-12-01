@@ -11,22 +11,6 @@
    Cyrillic, so Russian headings fall through, glyph by glyph, to Playfair
    Display: the nearest high-contrast face that has it. */
 @font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 900;
-  src: url("../fonts/bodoni-moda-latin-opsz-normal.woff2") format("woff2-variations"), url("../fonts/bodoni-moda-latin-opsz-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 900;
-  src: url("../fonts/bodoni-moda-latin-ext-opsz-normal.woff2") format("woff2-variations"), url("../fonts/bodoni-moda-latin-ext-opsz-normal.woff2") format("woff2");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
   font-family: "Jost";
   font-style: normal;
   font-display: swap;
@@ -54,13 +38,24 @@
    ordinary (1x) screen the comma reads as a full stop and the dashes vanish
    ("Одна команда   от первого эскиза"). Headings take those few marks from
    Playfair Display instead; every letter and digit stays as it was. */
+/* Display face since 1 Dec 2026: Playfair Display (variable 400-900), in place
+   of Bodoni Moda, whose hairlines fell apart on phone screens. Cyrillic comes
+   from the static Playfair Cyrillic files below. */
 @font-face {
-  font-family: "Display Punct";
+  font-family: "Playfair Display";
   font-style: normal;
   font-display: swap;
   font-weight: 400 900;
-  src: url("../fonts/playfair-display-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+002B-002D,U+002F,U+003B,U+00AB,U+00BB,U+2010-2015,U+2018-201E;
+  src: url("../fonts/playfair-display-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("../fonts/playfair-display-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 @font-face {
   font-family: "Playfair Display Cyrillic";
@@ -94,7 +89,7 @@
   --shell: 78rem;
   --gap: clamp(1.75rem, 4vw, 4rem);
 
-  --display: "Display Punct", "Bodoni Moda", "Playfair Display Cyrillic", "Didot", "Times New Roman", serif;
+  --display: "Playfair Display", "Playfair Display Cyrillic", "Didot", "Times New Roman", serif;
   --sans: "Jost", "Futura", "Avenir Next", Helvetica, Arial, sans-serif;
 }
 
@@ -127,21 +122,12 @@ a:hover { color: var(--brass-lift); }
 
 h1, h2, h3 {
   font-family: var(--display);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--ivory);
   line-height: 1.14;
   margin: 0;
   text-wrap: balance;
-  /* Optical size is the whole point of a didone. Bodoni Moda's display cut is
-     drawn for 60-100 px, and below about 30 px its hairlines fall under one
-     device pixel and break up. Pinning "opsz" to 72 for every heading put that
-     display cut on 21 px subheads. It showed worst on digits: Cyrillic letters
-     fall through to Playfair, which has no opsz axis and stayed solid, while
-     the digits stayed in Bodoni at 72 and thinned to nothing, so a line like
-     "Простые — 3-4 комплекта в год" lost its numbers. Optical sizing is now
-     automatic, which is what the axis is for: every heading gets the cut that
-     was drawn for its size. */
-  font-optical-sizing: auto;
+  /* 500, not 400: on phone screens the regular weight read too light (1 Dec 2026). */
 }
 
 .h2 {
@@ -395,7 +381,7 @@ p { margin: 0 0 1.25rem; max-width: 64ch; }
 .facts__value {
   font-family: var(--display);
   font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.4rem);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--ivory);
   line-height: 1;
   font-variant-numeric: lining-nums;
@@ -1047,7 +1033,7 @@ p { margin: 0 0 1.25rem; max-width: 64ch; }
    500 while the numeral catches up to them. */
 .facts__value,
 .metrics__value {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* And these figures get the text cut on purpose, against the automatic rule
@@ -1059,13 +1045,8 @@ p { margin: 0 0 1.25rem; max-width: 64ch; }
    Cyrillic words beside them. Checked against 400, 600 and 700 at opsz auto,
    14 and 8: 700 overshoots, because the Playfair face tops out at its drawn
    500 and the digits then outweigh the letters. */
-.facts__value,
-.metrics__value,
-.chronicle__year,
-.career__years,
-.cell::before {
-  font-variation-settings: "opsz" 14;
-}
+/* (1 Dec 2026: Playfair has no optical-size axis, so the "opsz" 14 pin that
+   used to sit here for the Bodoni numerals is gone.) */
 
 /* Digits are the thinnest shapes in a didone and the ones that have to be read
    exactly — a volume, a year, a lead time. Tabular figures also stop them
