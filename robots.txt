@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_photos/
+
+Sitemap: https://www.7pro8.rs/sitemap.xml
